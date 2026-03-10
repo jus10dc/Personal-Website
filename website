@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justin Castillo | Marketing & Operations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0d9488;
+            --primary-dark: #0f766e;
+            --secondary: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gradient: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            --ocean: linear-gradient(135deg, #0066cc 0%, #0099ff 100%);
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 5% 4rem;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: var(--gradient);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, -30px) rotate(180deg); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: slideUp 0.8s forwards;
+        }
+
+        .hero-text .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: slideUp 0.8s 0.2s forwards;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            opacity: 0;
+            animation: slideUp 0.8s 0.3s forwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            animation: slideUp 0.8s 0.4s forwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(13, 148, 136, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 1s 0.6s forwards;
+        }
+
+        .profile-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-img {
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            transform: rotate(3deg);
+            transition: transform 0.3s;
+        }
+
+        .profile-img:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            position: absolute;
+            bottom: -15px;
+            right: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .cert-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .cert-box strong {
+            color: var(--dark);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            background: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid #e2e8f0;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 148, 136, 0.1);
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .grad-photo {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .grad-photo:hover {
+            transform: scale(1.02);
+        }
+
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--gradient);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideIn 0.6s forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-left: -5px;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: translateX(10px);
+        }
+
+        .timeline-date {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-company {
+            color: var(--gray);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .timeline-content ul {
+            margin-left: 1.2rem;
+            color: var(--gray);
+        }
+
+        .timeline-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .current-role {
+            background: #f0fdfa;
+            border: 2px solid var(--primary);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .project-header {
+            padding: 1.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header.yeti { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); }
+        .project-header.motts { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); }
+        .project-header.girlscouts { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+        .project-header.republik { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); }
+        .project-header.rwanda { background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%); }
+
+        .project-category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-desc {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            background: #f1f5f9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .project-footer {
+            padding: 1rem 1.5rem;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-course {
+            font-size: 0.875rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: gap 0.3s;
+            padding: 0.5rem 1rem;
+            background: white;
+            border-radius: 50px;
+            border: 2px solid var(--primary);
+        }
+
+        .project-link:hover {
+            gap: 0.5rem;
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Fun Photo Section */
+        .fun-section {
+            background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+            padding: 4rem 5%;
+            margin: 4rem auto;
+            border-radius: 30px;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .fun-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .fun-photo {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .fun-photo:hover {
+            transform: translateY(-5px) rotate(2deg);
+        }
+
+        .fun-photo img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--dark);
+            color: white;
+            border-radius: 30px;
+            padding: 4rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-logo {
+            height: 30px;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content,
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .profile-img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .contact {
+                padding: 2rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <img src="signature-removebg-preview.png" alt="Justin Castillo" class="logo">
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Hi, I'm <span class="highlight">Justin Castillo</span></h1>
+                <div class="location-badge">📍 San Mateo, CA • 📱 510-387-7507</div>
+                <p>BBA Marketing Graduate (3.4 GPA) from University of Hawai'i with hands-on experience in strategic marketing, brand analysis, and operational coordination. I transform data into actionable strategies.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Let's Talk →</a>
+                    <a href="#" class="btn btn-secondary" onclick="alert('Add your resume PDF link here!')">Download Resume</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-container">
+                    <img src="1762403537189.jpg" alt="Justin Castillo" class="profile-img">
+                    <div class="status-badge">Open to Work</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="fade-in">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>I recently graduated from the University of Hawai'i at Mānoa with a BBA in Marketing (3.4 GPA). My unique background combines high-volume logistics operations at Nordstrom with corporate HR coordination experience at UJET, giving me a comprehensive understanding of both operational execution and people-centered strategy.</p>
+                <br>
+                <p>I'm passionate about streamlining workflows, analyzing market trends, and using data to drive business decisions. My experience managing inventory systems, coordinating international teams, and teaching technical skills has prepared me to add immediate value to marketing and operations teams.</p>
+                
+                <div class="cert-box">
+                    <strong>🏆 Google Digital Marketing & E-commerce Certification (2025)</strong>
+                    Certified in digital marketing fundamentals, e-commerce strategies, and data analytics.
+                </div>
+
+                <div class="skills-container">
+                    <span class="skill-tag">SWOT Analysis</span>
+                    <span class="skill-tag">Market Research</span>
+                    <span class="skill-tag">Strategic Planning</span>
+                    <span class="skill-tag">Product Development</span>
+                    <span class="skill-tag">Logistics Management</span>
+                    <span class="skill-tag">Inventory Control</span>
+                    <span class="skill-tag">Event Planning</span>
+                    <span class="skill-tag">Technical Communication</span>
+                    <span class="skill-tag">Microsoft Office Suite</span>
+                    <span class="skill-tag">Google Workspace</span>
+                    <span class="skill-tag">Complex Problem-Solving</span>
+                    <span class="skill-tag">Team Coordination</span>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="DSC-0015.JPG" alt="Graduation at UH Manoa" class="grad-photo">
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="fade-in">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content current-role">
+                    <div class="timeline-date">September 2025 - Present</div>
+                    <h3 class="timeline-title">Logistics Processor</h3>
+                    <div class="timeline-company">Nordstrom • San Mateo, CA</div>
+                    <ul>
+                        <li>Orchestrate end-to-end merchandise flow, processing high-volume shipments with <strong>100% accuracy</strong> in stock levels</li>
+                        <li>Optimize back-of-house logistics, organizing stockrooms for maximum efficiency and rapid product retrieval</li>
+                        <li>Maintain inventory integrity through rigorous audits and cycle counts, minimizing shrinkage</li>
+                        <li>Troubleshoot supply chain bottlenecks and manage dynamic product flows during peak retail periods</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">June 2024 - August 2024</div>
+                    <h3 class="timeline-title">HR Intern</h3>
+                    <div class="timeline-company">UJET • San Francisco, CA</div>
+                    <ul>
+                        <li>Supported talent acquisition by screening resumes and managing interview calendars across <strong>multiple time zones</strong></li>
+                        <li>Managed event planning for employee engagement initiatives, coordinating with external vendors</li>
+                        <li>Executed market research on HR best practices, synthesizing complex findings to support policy development</li>
+                        <li>Ensured brand consistency in all internal and external communications</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">August 2023 - December 2023</div>
+                    <h3 class="timeline-title">Teaching Assistant</h3>
+                    <div class="timeline-company">University of Hawaiʻi at Mānoa • Honolulu, HI</div>
+                    <ul>
+                        <li>Provided instructional support on digital tools: <strong>HTML, Microsoft Office, Photoshop</strong></li>
+                        <li>Translated complex software applications into easily digestible training for students</li>
+                        <li>Improved student comprehension through excellent technical communication and real-time problem resolution</li>
+                        <li>Coordinated team logistics and teaching methodologies across all sessions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="fade-in">
+        <h2 class="section-title">Featured University Projects</h2>
+        
+        <div class="projects-grid">
+            <!-- YETI Project -->
+            <div class="project-card">
+                <div class="project-header yeti">
+                    <div class="project-category">Product Strategy</div>
+                    <div class="project-title">YETI Powered Bowl</div>
+                    <div class="project-subtitle">New Product Launch Strategy</div>
+                </div>
+                <div class="project-content">
+                    <p class="project-desc">Developed comprehensive marketing strategy for YETI's innovative heated food bowl, targeting outdoor enthusiasts and budget-conscious consumers with detailed customer personas and 4P marketing mix.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Product Development</span>
+                        <span class="project-tag">Market Positioning</span>
+                        <span class="project-tag">Customer Personas</span>
+                        <span class="project-tag">4P Strategy</span>
+                    </div>
+                </div>
+                <div class="project-footer">
+                    <span class="project-course">MKT 391</span>
+                    <a href="MKT 391-001 Team 3 (Fantastic Four) - YETI Marketing Strategy Presentation.pdf" target="_blank" class="project-link">View Slides →</a>
+                </div>
+            </div>
+
+            <!-- Mott's Project -->
+            <div class="project-card">
+                <div class="project-header motts">
+                    <div class="project-category">Brand Extension</div>
+                    <div class="project-title">Mott's Mighty Vitamin Gummies</div>
+                    <div class="project-subtitle">Product Line Extension Strategy</div>
+                </div>
+                <div class="project-content">
+                    <p class="project-desc">Strategic marketing plan for launching vitamin gummies under the established Mott's brand, leveraging market data showing 56% of consumers take vitamins regularly to capture additional market share.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Consumer Insights</span>
+                        <span class="project-tag">Brand Strategy</span>
+                        <span class="project-tag">Market Analysis</span>
+                        <span class="project-tag">Pricing Strategy</span>
+                    </div>
+                </div>
+                <div class="project-footer">
+                    <span class="project-course">MKT 311</span>
+                    <a href="MKT 311 Section 1_Group 5_Group Presentation.pdf" target="_blank" class="project-link">View Slides →</a>
+                </div>
+            </div>
+
+            <!-- Girl Scouts Project -->
+            <div class="project-card">
+                <div class="project-header girlscouts">
+                    <div class="project-category">Strategic Partnerships</div>
+                    <div class="project-title">Girl Scouts of America</div>
+                    <div class="project-subtitle">SWOT Analysis & Partnership Strategy</div>
+                </div>
+                <div class="project-content">
+                    <p class="project-desc">Comprehensive SWOT analysis leading to strategic partnership recommendations with LEGO and Microsoft to modernize brand, address declining membership, and attract new segments through STEM initiatives.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">SWOT Analysis</span>
+                        <span class="project-tag">Strategic Partnerships</span>
+                        <span class="project-tag">Brand Modernization</span>
+                        <span class="project-tag">Non-Profit Marketing</span>
+                    </div>
+                </div>
+                <div class="project-footer">
+                    <span class="project-course">MKT 391</span>
+                    <a href="MKT 391-001 Team 3 - Girl Scouts of America A SWOT Analysis and Partnership Recommendations.pdf" target="_blank" class="project-link">View Slides →</a>
+                </div>
+            </div>
+
+            <!-- The Republik Project -->
+            <div class="project-card">
+                <div class="project-header republik">
+                    <div class="project-category">Market Analysis</div>
+                    <div class="project-title">The Republik Nightclub</div>
+                    <div class="project-subtitle">New Market Segment Strategy</div>
+                </div>
+                <div class="project-content">
+                    <p class="project-desc">Developed "Early Bird Dance Club" concept targeting underserved women 35-55 segment with early evening nightlife experience, complete with customer personas, 4P strategy, and revenue model.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Customer Personas</span>
+                        <span class="project-tag">Market Segmentation</span>
+                        <span class="project-tag">Service Marketing</span>
+                        <span class="project-tag">Revenue Strategy</span>
+                    </div>
+                </div>
+                <div class="project-footer">
+                    <span class="project-course">MKT 391</span>
+                    <a href="SWOT-MO-Recommendation.pdf" target="_blank" class="project-link">View Slides →</a>
+                </div>
+            </div>
+
+            <!-- Rwanda/Myanmar Project -->
+            <div class="project-card">
+                <div class="project-header rwanda">
+                    <div class="project-category">International Business</div>
+                    <div class="project-title">Rwanda & Myanmar Analysis</div>
+                    <div class="project-subtitle">Comparative Economic & Trade Study</div>
+                </div>
+                <div class="project-content">
+                    <p class="project-desc">In-depth analysis of two emerging markets, comparing GDP growth, trade agreements, inflation rates, and political environments to provide strategic recommendations for market entry.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Global Markets</span>
+                        <span class="project-tag">Economic Analysis</span>
+                        <span class="project-tag">Trade Policy</span>
+                        <span class="project-tag">Data Visualization</span>
+                    </div>
+                </div>
+                <div class="project-footer">
+                    <span class="project-course">BUS 313</span>
+                    <a href="BUS 313 Group 10_ Presentation - Rwanda and Myanmar.pdf" target="_blank" class="project-link">View Slides →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fun Photos Section -->
+    <section class="fun-section fade-in">
+        <h2 style="color: var(--dark); margin-bottom: 1rem;">Beyond the Resume</h2>
+        <p style="color: var(--gray); max-width: 600px; margin: 0 auto;">When I'm not analyzing markets or optimizing logistics, you can find me celebrating milestones and embracing the unexpected.</p>
+        <div class="fun-grid">
+            <div class="fun-photo">
+                <img src="DSC-0080.JPG" alt="Celebrating graduation with poke">
+            </div>
+            <div class="fun-photo">
+                <img src="unnamed.jpg" alt="Having fun in a grass costume">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="fade-in">
+        <div class="contact">
+            <h2>Let's Connect</h2>
+            <p>I'm actively seeking entry-level marketing, operations, or coordination roles in the Bay Area. With my unique blend of logistics experience, strategic marketing education, and hands-on project experience, I'm ready to contribute to your team.</p>
+            <div class="contact-links">
+                <a href="mailto:justin.castillo@example.com" class="contact-link">
+                    <span>✉️</span> Email Me
+                </a>
+                <a href="tel:510-387-7507" class="contact-link">
+                    <span>📱</span> 510-387-7507
+                </a>
+                <a href="#" class="contact-link">
+                    <span>💼</span> LinkedIn
+                </a>
+                <a href="#" class="contact-link">
+                    <span>📍</span> San Mateo, CA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <img src="signature-removebg-preview.png" alt="Justin Castillo Signature" class="footer-logo">
+        <p>© 2025 Justin Castillo. Built with aloha spirit 🌺</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Dynamic year in footer
+        const year = new Date().getFullYear();
+        document.querySelector('footer p').innerHTML = `© ${year} Justin Castillo. Built with aloha spirit 🌺`;
+    </script>
+</body>
+</html>
